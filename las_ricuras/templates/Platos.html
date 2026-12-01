@@ -8,52 +8,11 @@
 {% block extra_css %}
 <style>
 
-    /* BOTONES EDITAR Y ELIMINAR */
-
-    .acciones-admin {
-        display: flex;
-        gap: 10px;
-        margin-top: 15px;
-        padding-top: 15px;
-        border-top: 1px solid #f0e6d6;
+    .contenedor-menu {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
     }
-
-    .acciones-admin a {
-        flex: 1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 10px 12px;
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: 0.3s;
-    }
-
-    .btn-editar-plato {
-        background: #f8ecd4;
-        border: 1px solid #d4a24c;
-        color: var(--cafe-oscuro);
-    }
-
-    .btn-editar-plato:hover {
-        background: #eddbb5;
-    }
-
-    .btn-eliminar-plato {
-        background: #fff1f0;
-        border: 1px solid #dca5a0;
-        color: #a22b21;
-    }
-
-    .btn-eliminar-plato:hover {
-        background: #f9dcda;
-    }
-
-
-    /* --- CABECERA DEL MENÚ --- */
 
     .titulo-menu {
         text-align: center;
@@ -89,9 +48,6 @@
         border-radius: 3px;
     }
 
-
-    /* --- FILTROS (BOTONES) --- */
-
     .filtros-categoria {
         display: flex;
         justify-content: center;
@@ -121,41 +77,28 @@
         transform: translateY(-2px);
     }
 
-
-    /* BOTÓN AGREGAR PLATO */
-
     .contenedor-agregar {
         display: flex;
         justify-content: flex-end;
         align-items: center;
         width: 100%;
-        margin: 25px 0;
+        margin: 20px 0;
     }
 
     .btn-agregar-plato {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        gap: 8px;
         background: var(--dorado);
         color: var(--cafe-oscuro);
-        padding: 12px 25px;
+        padding: 10px 22px;
         border-radius: 30px;
         text-decoration: none;
         font-weight: 600;
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.4;
         transition: 0.3s;
-    }
-
-    .btn-agregar-plato i {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 15px;
-        line-height: 1;
-        position: relative;
-        top: 1px;
     }
 
     .btn-agregar-plato:hover {
@@ -163,18 +106,12 @@
         transform: translateY(-2px);
     }
 
-
-    /* --- CUADRÍCULA DE PLATOS (GRID) --- */
-
     .platos-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 30px;
         padding-bottom: 40px;
     }
-
-
-    /* --- TARJETA DEL PLATO --- */
 
     .plato-card {
         background: var(--blanco);
@@ -196,9 +133,6 @@
         opacity: 0.7;
         filter: grayscale(80%);
     }
-
-
-    /* Imagen del plato */
 
     .imagen-plato {
         position: relative;
@@ -235,9 +169,6 @@
         border-radius: 20px;
         box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
-
-
-    /* Información del plato */
 
     .plato-info {
         padding: 20px;
@@ -294,9 +225,6 @@
         flex: 1;
     }
 
-
-    /* Footer de la tarjeta */
-
     .plato-footer-lista {
         display: flex;
         justify-content: space-between;
@@ -330,24 +258,22 @@
 
     .acciones-plato {
         display: flex;
-        gap: 8px;
-        flex: 1;
+        gap: 6px;
+        flex-wrap: wrap;
         justify-content: flex-end;
+        flex: 1;
     }
 
     .acciones-plato .btn {
-        padding: 8px 16px;
-        font-size: 0.85rem;
+        padding: 6px 12px;
+        font-size: 0.8rem;
         margin: 0;
-        border-radius: 10px;
+        border-radius: 20px;
         display: inline-flex;
         align-items: center;
         gap: 5px;
         font-weight: 600;
     }
-
-
-    /* Botones específicos */
 
     .btn-ver {
         background: transparent;
@@ -371,8 +297,25 @@
         transform: translateY(-2px);
     }
 
+    .btn-editar-mini {
+        background: transparent;
+        border: 1.5px solid #d4a24c;
+        color: #8a5a1a;
+    }
 
-    /* Estado vacío */
+    .btn-editar-mini:hover {
+        background: #f8ecd4;
+    }
+
+    .btn-eliminar-mini {
+        background: transparent;
+        border: 1.5px solid #dca5a0;
+        color: #a22b21;
+    }
+
+    .btn-eliminar-mini:hover {
+        background: #fff1f0;
+    }
 
     .sin-platos {
         text-align: center;
@@ -388,9 +331,6 @@
         color: var(--dorado);
         margin-bottom: 15px;
     }
-
-
-    /* --- RESPONSIVO CELULAR --- */
 
     @media (max-width: 768px) {
         .platos-grid {
@@ -408,6 +348,7 @@
 
         .acciones-plato {
             width: 100%;
+            justify-content: flex-start;
         }
 
         .acciones-plato .btn {
@@ -422,295 +363,181 @@
 
 {% block contenido %}
 
-<section class="titulo-menu">
+<div class="contenedor-menu">
 
-    <h2>
-        <i class="fa-solid fa-utensils"></i>
-        Nuestro Menú
-    </h2>
+    <section class="titulo-menu">
 
-    <div class="linea"></div>
+        <h2>
+            <i class="fa-solid fa-utensils"></i>
+            Nuestro Menú
+        </h2>
 
-    <p>
-        Descubre los sabores tradicionales de nuestra cocina,
-        preparados con cariño y ese toque especial de la Abuela Lola.
-    </p>
+        <div class="linea"></div>
 
-</section>
+        <p>
+            Descubre los sabores tradicionales de nuestra cocina,
+            preparados con cariño y ese toque especial de la Abuela Lola.
+        </p>
 
+    </section>
 
-<!-- FILTROS DE CATEGORÍAS -->
+    <div class="filtros-categoria">
 
-<div class="filtros-categoria">
+        <button class="btn activo" onclick="filtrarPlatos('todos', this)">Todos</button>
+        <button class="btn" onclick="filtrarPlatos('plato_fuerte', this)">Platos Fuertes</button>
+        <button class="btn" onclick="filtrarPlatos('entrada', this)">Entradas</button>
+        <button class="btn" onclick="filtrarPlatos('bebida', this)">Bebidas</button>
+        <button class="btn" onclick="filtrarPlatos('postre', this)">Postres</button>
 
-    <button class="btn activo"
-            onclick="filtrarPlatos('todos', this)">
-        Todos
-    </button>
+    </div>
 
-    <button class="btn"
-            onclick="filtrarPlatos('plato_fuerte', this)">
-        Platos Fuertes
-    </button>
+    {% if user.is_authenticated and user.is_staff %}
 
-    <button class="btn"
-            onclick="filtrarPlatos('entrada', this)">
-        Entradas
-    </button>
+    <div class="contenedor-agregar">
 
-    <button class="btn"
-            onclick="filtrarPlatos('bebida', this)">
-        Bebidas
-    </button>
+        <a href="{% url 'crear_plato' %}" class="btn-agregar-plato">
+            <i class="fa-solid fa-plus"></i>
+            Agregar plato
+        </a>
 
-    <button class="btn"
-            onclick="filtrarPlatos('postre', this)">
-        Postres
-    </button>
+    </div>
 
-</div>
+    {% endif %}
 
+    {% if platos %}
 
-<!-- BOTÓN AGREGAR PLATO -->
+    <div class="platos-grid">
 
-{% if user.is_authenticated and user.is_staff %}
+        {% for plato in platos %}
 
-<div class="contenedor-agregar">
+        <article class="plato-card {% if not plato.disponible %}no-disponible-card{% endif %}" data-categoria="{{ plato.categoria }}">
 
-    <a href="{% url 'crear_plato' %}"
-       class="btn-agregar-plato">
+            <div class="imagen-plato">
 
-        <i class="fa-solid fa-plus"></i>
-        Agregar plato
+                {% if plato.imagen %}
+                    <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}" loading="lazy">
+                {% else %}
+                    <i class="fa-solid fa-utensils" style="font-size: 40px; color: #d4a24c;"></i>
+                {% endif %}
 
-    </a>
+                {% if not plato.disponible %}
+                    <div class="etiqueta-agotado">Agotado</div>
+                {% endif %}
 
-</div>
+            </div>
 
-{% endif %}
+            <div class="plato-info">
 
+                <div>
 
-<!-- LISTADO DE PLATOS -->
+                    <span class="categoria-tag">
+                        {{ plato.get_categoria_display }}
+                    </span>
 
-{% if platos %}
+                    <div class="plato-header-lista">
 
-<div class="platos-grid">
+                        <h3>{{ plato.nombre }}</h3>
 
-    {% for plato in platos %}
+                        <span class="precio">
+                            ${{ plato.precio|cop }}
+                        </span>
 
-    <article
-        class="plato-card {% if not plato.disponible %}no-disponible-card{% endif %}"
-        data-categoria="{{ plato.categoria }}"
-    >
+                    </div>
 
-        <!-- IMAGEN -->
-
-        <div class="imagen-plato">
-
-            {% if plato.imagen %}
-
-                <img
-                    src="{{ plato.imagen.url }}"
-                    alt="{{ plato.nombre }}"
-                    loading="lazy"
-                >
-
-            {% else %}
-
-                <i class="fa-solid fa-utensils"
-                   style="font-size: 40px; color: #d4a24c;">
-                </i>
-
-            {% endif %}
-
-
-            {% if not plato.disponible %}
-
-                <div class="etiqueta-agotado">
-                    Agotado
                 </div>
 
-            {% endif %}
+                <p class="descripcion">
+                    {{ plato.descripcion|default:"Delicioso plato preparado con el sabor tradicional de nuestra casa." }}
+                </p>
 
-        </div>
+                <div class="plato-footer-lista">
 
+                    {% if plato.disponible %}
+                        <span class="disponible">
+                            <i class="fa-solid fa-circle-check"></i> Disponible
+                        </span>
+                    {% else %}
+                        <span class="no-disponible">
+                            <i class="fa-solid fa-circle-xmark"></i> Agotado
+                        </span>
+                    {% endif %}
 
-        <!-- INFORMACIÓN DEL PLATO -->
+                    <div class="acciones-plato">
 
-        <div class="plato-info">
+                        <a href="{% url 'plato_detalle' plato.id %}" class="btn btn-ver">
+                            <i class="fa-solid fa-eye"></i> Ver
+                        </a>
 
-            <div>
+                        {% if request.user.is_authenticated and request.user.is_staff %}
 
-                <span class="categoria-tag">
-                    {{ plato.get_categoria_display }}
-                </span>
+                            <a href="{% url 'editar_plato' plato.id %}" class="btn btn-editar-mini">
+                                <i class="fa-solid fa-pen-to-square"></i> Editar
+                            </a>
 
-                <div class="plato-header-lista">
+                            <a href="{% url 'eliminar_plato' plato.id %}" class="btn btn-eliminar-mini">
+                                <i class="fa-solid fa-trash-can"></i> Eliminar
+                            </a>
 
-                    <h3>
-                        {{ plato.nombre }}
-                    </h3>
+                        {% else %}
 
-                    <span class="precio">
-                        ${{ plato.precio|cop }}
-                    </span>
+                            {% if plato.disponible %}
+
+                                {% if plato.personalizable %}
+
+                                    <a href="{% url 'personalizar_almuerzo' plato.id %}" class="btn btn-pedir">
+                                        <i class="fa-solid fa-sliders"></i> Personalizar
+                                    </a>
+
+                                {% else %}
+
+                                    <a href="https://wa.me/573118299494?text=Hola,%20quiero%20pedir%20{{ plato.nombre|urlencode }}%20a%20domicilio"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-pedir">
+                                        <i class="fa-brands fa-whatsapp"></i> Pedir
+                                    </a>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <span class="btn" style="opacity: 0.5; cursor: not-allowed; width: 100%; justify-content: center; background: #eee; color: #999 !important; border-color: #ddd;">
+                                    No disponible
+                                </span>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
 
                 </div>
 
             </div>
 
+        </article>
 
-            <!-- DESCRIPCIÓN -->
+        {% endfor %}
 
-            <p class="descripcion">
-                {{ plato.descripcion|default:"Delicioso plato preparado con el sabor tradicional de nuestra casa." }}
-            </p>
-
-
-            <!-- ESTADO Y BOTONES -->
-
-            <div class="plato-footer-lista">
-
-                {% if plato.disponible %}
-
-                    <span class="disponible">
-                        <i class="fa-solid fa-circle-check"></i>
-                        Disponible
-                    </span>
-
-                {% else %}
-
-                    <span class="no-disponible">
-                        <i class="fa-solid fa-circle-xmark"></i>
-                        Agotado
-                    </span>
-
-                {% endif %}
-
-
-                
-<div class="acciones-plato">
-
-    {% if request.user.is_authenticated and request.user.is_staff %}
-
-        <!-- ADMINISTRADOR: SOLO VER -->
-
-        <a href="{% url 'plato_detalle' plato.id %}"
-           class="btn btn-ver">
-
-            <i class="fa-solid fa-eye"></i>
-            Ver
-
-        </a>
+    </div>
 
     {% else %}
 
-        <!-- CLIENTES -->
+    <div class="sin-platos">
 
-        {% if plato.disponible %}
+        <div class="icono-vacio">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
 
-            <a href="{% url 'plato_detalle' plato.id %}"
-               class="btn btn-ver">
+        <h3>No hay platos disponibles</h3>
 
-                <i class="fa-solid fa-eye"></i>
-                Ver
+        <p>En este momento no hay platos registrados en el menú.</p>
 
-            </a>
-
-            {% if plato.personalizable %}
-
-                <a href="{% url 'personalizar_almuerzo' plato.id %}"
-                   class="btn btn-pedir">
-
-                    <i class="fa-solid fa-sliders"></i>
-                    Personalizar
-
-                </a>
-
-            {% else %}
-
-                <a href="https://wa.me/573118299494?text=Hola,%20quiero%20pedir%20{{ plato.nombre|urlencode }}%20a%20domicilio"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-pedir">
-
-                    <i class="fa-brands fa-whatsapp"></i>
-                    Pedir
-
-                </a>
-
-            {% endif %}
-
-        {% else %}
-
-            <span class="btn"
-                  style="opacity: 0.5; cursor: not-allowed; width: 100%; justify-content: center; background: #eee; color: #999 !important; border-color: #ddd;">
-
-                No disponible
-
-            </span>
-
-        {% endif %}
+    </div>
 
     {% endif %}
 
 </div>
-
-
-            </div>
-
-
-            <!-- BOTONES DE ADMINISTRACIÓN -->
-
-            {% if request.user.is_authenticated and request.user.is_staff %}
-
-            <div class="acciones-admin">
-
-                <a href="{% url 'editar_plato' plato.id %}"
-                   class="btn-editar-plato">
-
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    Editar
-
-                </a>
-
-                <a href="{% url 'eliminar_plato' plato.id %}"
-                   class="btn-eliminar-plato">
-
-                    <i class="fa-solid fa-trash-can"></i>
-                    Eliminar
-
-                </a>
-
-            </div>
-
-            {% endif %}
-
-        </div>
-
-    </article>
-
-    {% endfor %}
-
-</div>
-
-{% else %}
-
-<div class="sin-platos">
-
-    <div class="icono-vacio">
-        <i class="fa-solid fa-utensils"></i>
-    </div>
-
-    <h3>No hay platos disponibles</h3>
-
-    <p>
-        En este momento no hay platos registrados en el menú.
-    </p>
-
-</div>
-
-{% endif %}
 
 {% endblock %}
 
@@ -721,16 +548,11 @@
 
 function filtrarPlatos(categoria, boton) {
 
-    // Cambiar el estado visual de los botones
-
     document.querySelectorAll('.filtros-categoria .btn').forEach(btn => {
         btn.classList.remove('activo');
     });
 
     boton.classList.add('activo');
-
-
-    // Filtrar las tarjetas
 
     const platos = document.querySelectorAll('.plato-card');
 
@@ -739,13 +561,9 @@ function filtrarPlatos(categoria, boton) {
         const catPlato = plato.getAttribute('data-categoria');
 
         if (categoria === 'todos' || catPlato === categoria) {
-
             plato.style.display = 'flex';
-
         } else {
-
             plato.style.display = 'none';
-
         }
 
     });
